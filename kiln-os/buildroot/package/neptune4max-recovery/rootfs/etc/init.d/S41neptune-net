@@ -1,3 +1,0 @@
-#!/bin/sh
-# Network (shared with the main system): /usr/lib/neptune/network
-exec /usr/lib/neptune/network "$@"

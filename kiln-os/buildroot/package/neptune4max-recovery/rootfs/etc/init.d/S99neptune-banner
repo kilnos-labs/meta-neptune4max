@@ -1,5 +1,0 @@
-#!/bin/sh
-case "$1" in
-start) /usr/lib/neptune/banner console ;;
-stop) ;;
-esac
