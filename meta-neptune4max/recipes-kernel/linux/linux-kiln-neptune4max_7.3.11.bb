@@ -5,11 +5,11 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 inherit kernel
 
 # board/neptune4max/linux: no patches for 7.3 (patches/7.3/README: empty
-# since Kiln's decision 0009), nothing to rebase. 7.3.9 (2026-12-14), ahead
+# since Kiln's decision 0009), nothing to rebase. 7.3.11 (2026-12-23), ahead
 # of Kiln's Buildroot (7.3.4, patches/neptune4max/linux/linux.hash); the
 # hash is kernel.org's v7.x/sha256sums.asc line
 SRC_URI = "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${PV}.tar.xz"
-SRC_URI[sha256sum] = "0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae"
+SRC_URI[sha256sum] = "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"
 S = "${UNPACKDIR}/linux-${PV}"
 
 COMPATIBLE_MACHINE = "neptune4max"
