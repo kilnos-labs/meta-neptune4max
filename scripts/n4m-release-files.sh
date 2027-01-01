@@ -16,14 +16,17 @@
 # names only, as its release.sh made them.
 # Runs inside the kas container (kas shell kas/MACHINE.yml -c ...).
 #   n4m-release-files.sh [OUT [DIST]]
-# Env: KILN (Kiln tree, default /scratch/work/kiln-os), INSTALL, OLD_NAMES
+# Env: KILN (Kiln tree, default /scratch/work/kiln-os), INSTALL, OLD_NAMES,
+# KILN_YOCTO (the kiln-yocto checkout, default /repo as in its kas container)
 set -euo pipefail
+KILN_YOCTO=${KILN_YOCTO:-/repo}
 T=/scratch/tmp/kiln
 export PATH=$T/sysroots/x86_64/usr/bin:$T/sysroots/x86_64/usr/sbin:$T/sysroots/x86_64/bin:$PATH
 OUT=${1:-$T/deploy/images/neptune4max/neptune4max-out}
 DIST=${2:-/scratch/work/n4m-release}
 KILN=${KILN:-/scratch/work/kiln-os}
 die() { echo "n4m-release-files: $*" >&2; exit 1; }
+[ -f "$KILN_YOCTO/scripts/release-normalize.py" ] || die "no $KILN_YOCTO/scripts/release-normalize.py (KILN_YOCTO: the kiln-yocto checkout)"
 
 N4M_SQ=$OUT/neptune4max-system.squashfs
 [ -f "$N4M_SQ" ] && [ -f "$OUT/kiln-version" ] && [ -f "$OUT/SHA256SUMS" ] || die "no $N4M_SQ, kiln-version or SHA256SUMS"
@@ -73,7 +76,7 @@ bash $KILN/tools/make_neptune4max_kit.sh -m "$N4M_MCU" -V "$VERSION" \
 	-o "$DIST/$N4-install-kit.zip" > /dev/null || die "make_neptune4max_kit.sh failed"
 # reproducible: the Kiln commit's time, sorted entries (release-normalize.py)
 EPOCH=${SOURCE_DATE_EPOCH:-$(git -c safe.directory='*' -C "$KILN" log -1 --format=%ct)}
-python3 -I "$(dirname "$(realpath "$0")")/release-normalize.py" "$EPOCH" \
+python3 -I "$KILN_YOCTO/scripts/release-normalize.py" "$EPOCH" \
 	"$DIST/$N4-install-kit.zip" || die "release-normalize.py failed"
 bash $KILN/tools/check_vendor_free.sh --no-stock -q "$DIST/$N4-install-kit.zip" ||
 	die "vendor files in the install kit"
