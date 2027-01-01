@@ -220,7 +220,7 @@ End G-code: `PRINT_END`.
 | Macro | What |
 |---|---|
 | `PRINT_START` | Takes `BED_TEMP`/`BED`/`BED_TEMPERATURE` and `EXTRUDER_TEMP`/`EXTRUDER`/`HOTEND`/`NOZZLE`/`EXTRUDER_TEMPERATURE`; without them the targets set before (M190/M109), else 60/200. Heats the bed (no wait when its target is 0), optional `BED_HEAT_SOAK_MINUTES=`, then the probe's `KILN_PROBE_HOME_AND_MESH` (the stock probe: home, or Z again when already homed, so Z is taken with the bed hot, then the mesh; the kiln-eddy plugin: home, tap, rapid_scan mesh), park, nozzle heat, purge. The saved Z offset applies as the probe sets it. |
-| `PRINT_END` | Retract, lift, present the print at the front, heaters, fans and motors off. No moves when not homed; no retract with a cold nozzle. |
+| `PRINT_END` | Retract, lift, present the print at the front, heaters, fans and motors off. No moves when not homed; no retract with a cold nozzle. `variable_enable: True` under `[gcode_macro _KILN_END_FAN]` in your `printer.cfg`: the part fan runs after it until the nozzle is cool (`docs/print-start.md`, "After the print"). |
 | `CANCEL_PRINT` | As `PRINT_END`, then Klipper's cancel. |
 | `PAUSE` / `RESUME` | Park at the back left, 30 mm up (`Z=`), nozzle kept at 175 C; resume heats back, primes and returns. A pause before homing doesn't move, and resume then doesn't prime. |
 | `KILN_Z_MODE MODE=mesh\|none` | `mesh` (default): an adaptive mesh of the print area every print. `none`: the saved `default` mesh, no scan (no mesh if none is saved). `BED_MESH=` on `PRINT_START` wins over it. `auto` is the AD5X's only and is refused. |
