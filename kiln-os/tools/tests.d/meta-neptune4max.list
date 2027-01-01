@@ -1,0 +1,10 @@
+# The tests in this repository, by printer: one line per test, as in
+# kiln-os's tools/tests.list (what the columns mean is at its top).
+test_tjc_screen.py          neptune4max
+test_neptune_wifi.sh        neptune4max
+test_neptune_supervise.sh   neptune4max
+test_neptune_emmc.sh        neptune4max
+test_neptune_board_notes.py neptune4max
+test_neptune_os_update.sh      -
+test_neptune_recovery.sh       -
+test_neptune_bootscript.sh     -
