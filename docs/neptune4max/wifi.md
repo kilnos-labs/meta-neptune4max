@@ -73,7 +73,7 @@ nmcli device wifi connect "My network" password "the password"
 ```
 
 Kiln saves it in `/data/ad5x/wpa_supplicant.conf`
-([network.md](../network.md)), and the printer joins it at every start. The
+([network.md](https://github.com/kilnos-labs/kiln-os/blob/main/docs/network.md)), and the printer joins it at every start. The
 country for one start: `iw reg set DE`; for every start, `WIFI_COUNTRY` in
 `neptune.conf` (above).
 

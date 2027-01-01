@@ -5,10 +5,10 @@ for an update through Moonraker, on one printer (end of this page). The
 update builder publishes this
 printer's update file with every Kiln OS release (below, "The update
 file"); nothing else is published for it (status experimental,
-[docs/devices.md](../devices.md) "Status").
+[docs/devices.md](https://github.com/kilnos-labs/kiln-os/blob/main/docs/devices.md) "Status").
 
 The Neptune 4 Max uses the AD5X's root update agent, `S68ad5x-update-agent`,
-in its **device mode** ([docs/devices.md](../devices.md), "Root agent"). Its
+in its **device mode** ([docs/devices.md](https://github.com/kilnos-labs/kiln-os/blob/main/docs/devices.md), "Root agent"). Its
 `device.toml` says so:
 
 ```toml
@@ -33,7 +33,7 @@ while a print runs or Moonraker doesn't answer):
 
 | Request | From | What root does |
 |---|---|---|
-| `plugin-request` | Klipper's plugin manager (`ENABLE_PLUGIN ... ROOT=1`, `UPDATE_PLUGIN`, `DISABLE_PLUGIN`) | runs the plugin's `root/install.sh`, `update.sh` or `uninstall.sh` ([plugin-root-hooks.md](../plugin-root-hooks.md)) |
+| `plugin-request` | Klipper's plugin manager (`ENABLE_PLUGIN ... ROOT=1`, `UPDATE_PLUGIN`, `DISABLE_PLUGIN`) | runs the plugin's `root/install.sh`, `update.sh` or `uninstall.sh` ([plugin-root-hooks.md](https://github.com/kilnos-labs/kiln-os/blob/main/docs/plugin-root-hooks.md)) |
 | `restart-moonraker` | Klipper's plugin manager, when a plugin's Moonraker part changes | restarts Moonraker (not while printing) |
 | `install` | Moonraker's `Kiln OS` update entry | hands the downloaded update to `os-update` (below), then reboots |
 | `boot-recovery` | Moonraker's `POST /machine/kiln_os/boot_recovery` | runs `/usr/lib/kiln/device/boot-recovery --no-reboot` ("Into the recovery and back", below), then reboots |
@@ -76,10 +76,10 @@ too for a while, the same file, and the printer looks for the new name
 first, then the old one (docs/releasing.md, "File names"). It is
 `build.sh`'s `neptune4max-system.squashfs` renamed: the system image for
 one slot (zstd squashfs with `/boot/Image` and the device tree). Not signed, the same rule as the AD5X's update zip
-([update-signing.md](../update-signing.md)): the sha256 in the release's
+(`docs/update-signing.md` in the development tree): the sha256 in the release's
 `SHA256SUMS` is the check.
 
-The update builder ([builder.md](../builder.md)) builds this printer's
+The update builder builds this printer's
 images in every run, from the same tree and with the same upstream
 updates as the AD5X's, checks the system image vendor-free and boots the
 whole eMMC image in QEMU (`test/qemu-image-test.sh`); a failure there
@@ -118,7 +118,7 @@ are not published.
 
 Moonraker waits up to 900 s for the agent's answer (the installer reads
 the file twice and writes and reads back a whole slot). Refusals reach
-Fluidd with their reason ([api.md](../api.md), "Reasons": `not_enabled`,
+Fluidd with their reason ([api.md](https://github.com/kilnos-labs/kiln-os/blob/main/docs/api.md), "Reasons": `not_enabled`,
 `starting_up`, `update_pending`, `wrong_device`, `bad_update`).
 
 ## The recovery travels with Kiln OS
@@ -192,7 +192,7 @@ works with the boot script of v1.3.0-rc4 too.
 | From | Command | What happens |
 |---|---|---|
 | Kiln OS, as root | `neptune-boot-recovery` | the recovery at the next boot, **once**; reboots (`--no-reboot`: only sets it; `neptune-bootstate confirm` takes it back) |
-| Kiln OS, any client | `POST /machine/kiln_os/boot_recovery` | the same, through the root agent ([api.md](../api.md)) |
+| Kiln OS, any client | `POST /machine/kiln_os/boot_recovery` | the same, through the root agent ([api.md](https://github.com/kilnos-labs/kiln-os/blob/main/docs/api.md)) |
 | the recovery, started on request | `reboot` | Kiln OS again |
 | the recovery, after `BOOTLIMIT` failed boots | `neptune-boot-main` | resets the boot count and reboots into Kiln OS (`neptune-boot-main a` or `b`: the other slot from now on; `--no-reboot`) |
 

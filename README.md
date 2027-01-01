@@ -9,6 +9,8 @@
 - `meta-neptune4max/`: the printer's Yocto layer: machine, images (main and recovery), kernel, boot loader, eMMC image, screen program and board firmware.
 - `meta-kiln-rk3328/`: its processor, the Rockchip RK3328.
 - `kiln-os/`: the printer's own Kiln OS files (Klipper settings, board files, patches), at the paths they have in kiln-os: `kiln-os/klipper/neptune4max/` is `klipper/neptune4max/` there. For example `kiln-os/buildroot/board/neptune4max/`, `kiln-os/buildroot/patches/neptune4max/`, `kiln-os/buildroot/platform/rk3328/`, `kiln-os/buildroot/package/display-connector/`.
+- `docs/neptune4max/`: the printer's pages for users and developers. Release pages and install kits link to them here. kiln-os keeps a short page with a link at each old place.
+- `CHANGELOG.md`: what people using the printer will notice. Its new lines go into the release notes.
 - `scripts/n4m-release-files.sh`: writes the Neptune's release files from a build.
 - `scripts/qemu-*.sh`: starts the built image in QEMU.
 - `kas/`: the kas file from the time the layer was a folder of kiln-yocto. The one a build uses is `kas/neptune4max.yml` in [kiln-yocto](https://github.com/kilnos-labs/kiln-yocto).
@@ -16,7 +18,6 @@
 Not here:
 
 - Kiln OS itself (Klipper and Moonraker parts, the screen, plugins, tools every printer uses): [kiln-os](https://github.com/kilnos-labs/kiln-os).
-- The printer's pages for users: `docs/neptune4max/` in kiln-os. Release pages and install kits link to them there.
 - The build's shared part (`meta-kiln`, the kas files, the release tools): [kiln-yocto](https://github.com/kilnos-labs/kiln-yocto).
 
 ## Changing something
