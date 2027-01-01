@@ -35,6 +35,7 @@
       ["NEPTUNE_PARK", "Park head", 1],
       ["SET_PAUSE_AT_LAYER", "Pause at layer", 0],
       ["SET_PAUSE_NEXT_LAYER", "Pause next layer", 0],
+      ["KILN_END_FAN", "Part fan after the print", 0],
       ["HYPERLAPSE", "Hyperlapse", 0],
       ["TIMELAPSE_RENDER", "Render timelapse", 1]
     ],
