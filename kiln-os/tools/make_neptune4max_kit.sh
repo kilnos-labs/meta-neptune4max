@@ -48,6 +48,9 @@ trap 'rm -rf "$W"' EXIT
 mkdir -p "$W/$NAME/mcu-firmware"
 cp "$MCU/elegoo_k1.bin" "$MCU/X_4.bin" "$MCU/README.txt" "$W/$NAME/mcu-firmware/"
 install -m 755 "$TOOL" "$W/$NAME/kiln-emmc"
+# The guide's address: this repository at the release's commit
+GUIDE=$(python3 "$REPO/tools/printer_repos.py" page docs/neptune4max/install.md 2> /dev/null) ||
+	GUIDE=https://github.com/kilnos-labs/meta-neptune4max/blob/main/docs/neptune4max/install.md
 cat > "$W/$NAME/README.txt" <<TXT
 Kiln OS $VERSION: install kit for the Elegoo Neptune 4 Max (EXPERIMENTAL)
 
@@ -57,9 +60,8 @@ Max whose print head has a round USB-C cable, and never for a Flashforge
 AD5X. The printer can't check this for you.
 
 The guide, every step in order, with what was and wasn't tested:
-  docs/neptune4max/install.md           installing
-  docs/neptune4max/return-to-stock.md   going back to Elegoo's firmware
-in the Kiln OS repository, at the release $VERSION.
+  $GUIDE
+Going back to Elegoo's firmware: return-to-stock.md, in the same place.
 
 In this kit:
   mcu-firmware/   the mainboard's firmware (Klipper $(cat "$MCU/VERSION")) for a

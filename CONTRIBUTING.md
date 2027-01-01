@@ -3,7 +3,11 @@
 ## Rules
 
 - Every change comes by pull request against `main`, one topic each. Say what changes on the printer and what you tried: on a real printer, or which commands you ran.
-- `kiln-os/` holds only the paths kiln-os lists for this repository, in `[repos.meta-neptune4max]` of its `tools/printer-repos.toml`. A file at another path is refused. A new path needs a pull request in kiln-os first. Nothing else goes into that folder, no README either.
+- `kiln-os/` holds only the paths kiln-os lists for this repository, in `[repos.meta-neptune4max]` of its `tools/printer-repos.toml`. The list covers the printer's folders and files named for it, so a new file there needs nothing else. A file at another path is refused, and a new path needs a pull request in kiln-os first. No README goes into that folder.
+- A new test is a file `kiln-os/tools/test_neptune_*` with a line in `kiln-os/tools/tests.d/meta-neptune4max.list` of this repository (`FILE PRINTER`, the format of kiln-os's `tools/tests.list`). Don't add it to kiln-os's list.
+- Pages for people go in `docs/`, not in `kiln-os/`. Link to a page of kiln-os with its full address.
+- `docs/neptune4max/device.md` is made from `device.toml`. After a change there, in a kiln-os checkout: `buildroot/board/common/kiln_device.py page /path/to/device.toml > /path/to/meta-neptune4max/docs/neptune4max/device.md`.
+- A change that people using the printer will notice has a line in `CHANGELOG.md`, in the same pull request and in plain words. It needs no line in kiln-os.
 - No files from the printer's maker: no programs, libraries, kernel modules or firmware images. Firmware is built from source. Klipper firmware that Kiln built goes under `kiln-os/klipper/mcu-firmware/` with its `SHA256SUMS`.
 - No passwords, tokens or keys, and no addresses of your own network: write `<printer-ip>` or `192.0.2.10` in examples.
 - The layer rules are in kiln-yocto, `docs/printer-interface.md`: a printer layer uses only its own machine name and never changes a recipe other printers share.
